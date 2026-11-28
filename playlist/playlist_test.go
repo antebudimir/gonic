@@ -1,6 +1,7 @@
 package playlist_test
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -57,6 +58,7 @@ It has multiple lines 👍
 	require.True(t, len(playlistIDs) == 1)
 }
 
+<<<<<<< HEAD
 func TestDelete(t *testing.T) {
 	t.Parallel()
 
@@ -75,4 +77,57 @@ func TestDelete(t *testing.T) {
 
 	// traversal out of the base dir must be refused
 	require.Error(t, store.Delete(filepath.Join("..", "evil.m3u")))
+func TestDelete(t *testing.T) {
+	t.Parallel()
+
+	store, err := playlist.NewStore(t.TempDir())
+	require.NoError(t, err)
+
+	require.NoError(t, store.Write("1/smart.m3u", &playlist.Playlist{UserID: 1, Name: "smart"}))
+	require.NoError(t, store.Delete("1/smart.m3u"))
+
+	ids, err := store.List()
+	require.NoError(t, err)
+	require.Empty(t, ids)
+
+	// deleting again is an error, not a silent success
+	require.Error(t, store.Delete("1/smart.m3u"))
+
+	// traversal out of the base dir must be refused
+	require.Error(t, store.Delete(filepath.Join("..", "evil.m3u")))
+}
+
+func TestPlaylistCoverPath(t *testing.T) {
+	t.Parallel()
+
+	tmp := t.TempDir()
+	store, err := playlist.NewStore(tmp)
+	require.NoError(t, err)
+
+	files := []string{
+		"1/a.m3u", "1/a.jpg",
+		"1/b.m3u", "1/b.png",
+		"1/c.m3u",
+		"1/sub/d.m3u", "1/sub/d.jpg",
+	}
+	for _, f := range files {
+		path := filepath.Join(tmp, f)
+		require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o755))
+		require.NoError(t, os.WriteFile(path, nil, 0o600))
+	}
+
+	for relPath, coverPath := range map[string]string{
+		"1/a.m3u":     "1/a.jpg",
+		"1/b.m3u":     "1/b.png",
+		"1/c.m3u":     "",
+		"1/sub/d.m3u": "1/sub/d.jpg",
+	} {
+		pl, err := store.Read(relPath)
+		require.NoError(t, err)
+		if coverPath != "" {
+			coverPath = filepath.Join(tmp, coverPath)
+		}
+		require.Equal(t, coverPath, pl.CoverPath, relPath)
+	}
+}
 }
