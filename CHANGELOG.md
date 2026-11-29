@@ -16,6 +16,10 @@ upstream sync from [sentriz/gonic](https://github.com/sentriz/gonic) post-`v0.23
 
 * **subsonic:** load playlist tracks in one query ([upstream #744](https://github.com/sentriz/gonic/issues/744))
 
+### Styles
+
+* **admin:** update footer to show fork attribution with proper credit
+
 ## [0.23.0](https://www.github.com/sentriz/gonic/compare/v0.22.0...v0.23.0) (2026-10-22)
 
 

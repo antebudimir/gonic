@@ -89,9 +89,12 @@
             {{ slot }}
             <div class="px-5 text-right whitespace-nowrap">
                 <span class="text-gray-500">v{{ .Version }}</span>
-                senan kelly, 2020
                 <span class="text-gray-500">&#124;</span>
-                {{ component "ext_link" (props . "To" "https://github.com/sentriz/gonic") }}github{{ end }}
+                Fork by Ante Budimir
+                <span class="text-gray-500">&#124;</span>
+                Based on gonic by Senan Kelly
+                <span class="text-gray-500">&#124;</span>
+                {{ component "ext_link" (props . "To" "https://github.com/antebudimir/gonic") }}github.com/antebudimir/gonic{{ end }}
             </div>
         </div>
     </body>
