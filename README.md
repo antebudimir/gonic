@@ -1,4 +1,6 @@
-> **⚠️ Fork Notice**: This is a fork of the original [Gonic](https://github.com/sentriz/gonic) project. I created it to improve my admin UX (dark admin UI, OPML podcast import, auto-scan scheduling, live scan status, transcode cache management) & to add feats I need that upstream has been slow to address (some community PRs have waited years), public share links with Subsonic share API support & smart playlists via a #GONIC-RULES attribute in m3u files. I'll try to keep this fork in sync with the original repo, though that isn't the primary focus. I'll keep adding feats I find useful & fixing obvious bugs, but for full support please use the original repo. ❤️ to sentriz for making Gonic in the first place!
+> **⚠️ Fork Notice**: This is a fork of the original [Gonic](https://github.com/sentriz/gonic) project. I created it to improve my admin UX (dark admin UI, OPML podcast import, auto-scan scheduling, live scan status, transcode cache management) & to add feats I need that upstream has been slow to address (some community PRs have waited years), public share links with Subsonic share API support & smart playlists via a #GONIC-RULES attribute in m3u files.
+>
+> I selectively sync useful upstream commits (bug fixes, security patches, performance improvements), but I don't aim for complete parity with upstream. I'll keep adding feats I find useful & fixing obvious bugs, but for full support please use the original repo. ❤️ to sentriz for making Gonic in the first place!
 >
 
 <p align="center"><img width="500" src="https://github.com/sentriz/gonic/blob/master/.github/logo.png?raw=true"></p>
@@ -228,7 +230,7 @@ music
 to exclude a folder and everything beneath it from scanning, create an empty file named `.gonicignore` inside it.
 
 ```shell
-$ touch "/path/to/music/Alan Vega/(1980) Alan Vega [MP3]/.gonicignore"
+touch "/path/to/music/Alan Vega/(1980) Alan Vega [MP3]/.gonicignore"
 ```
 
 for excluding by name across the whole library, see the `-exclude-pattern` option.
